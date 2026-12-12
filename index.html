@@ -88,6 +88,13 @@ function make(){
 function start(c){cat=c;n=0;score=0;missed=[];last="";ask()}
 function choices(a){
   const set=new Set([a]);
+  if(grade<=2){
+    // 2年生は小数を習わないので、整数だけの選択肢にする
+    const c=[a*10,a*100,a/10,a*2,a+1,a-1,a+10,a-10,a+100,a-100,a+2,a+5];
+    for(const v of shuffle(c)){if(set.size<4&&Number.isInteger(v)&&v>0)set.add(v)}
+    for(let x=1;set.size<4;x++)if(a+x>0)set.add(a+x);
+    return shuffle([...set]);
+  }
   for(const m of shuffle([10,.1,100,.01])){if(set.size<4)set.add(clean(a*m))}
   return shuffle([...set]);
 }
